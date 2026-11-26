@@ -33,4 +33,3 @@ Diagnose and fix all **7 bugs** across `types/`, `pages/`, and `tests/` until:
 Once all tests pass, open `playwright.config.ts` and change `baseURL` to:
 `https://practicesoftwaretesting.com`
 Re-run the suite and document which failures are **real application bugs** versus **test automation bugs**.
-U
