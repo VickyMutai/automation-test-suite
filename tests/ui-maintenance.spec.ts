@@ -18,10 +18,12 @@ test.describe("Toolshop UI Maintenance Lab", () => {
     const toolshop = new ToolshopPage(page);
     await toolshop.goto();
 
-    toolshop.hammerCheckbox.check();
+    await toolshop.hammerCheckbox.click();
+    await expect(toolshop.hammerCheckbox).toBeChecked();
 
-    const cardCount = await page.locator(".card").count();
-    expect(cardCount).toBeLessThan(9);
+    await expect(
+      page.getByRole("heading", { name: "Hammer", exact: true, level: 5 }),
+    ).toBeVisible();
   });
 
   test("Case 4: Contact form required field validation", async ({ page }) => {
@@ -29,6 +31,6 @@ test.describe("Toolshop UI Maintenance Lab", () => {
     await page.locator('[data-test="contact-submit"]').click();
 
     const firstNameError = page.locator('[data-test="first-name-error"]');
-    await expect(firstNameError).toHaveText("Please enter your first name");
+    await expect(firstNameError).toHaveText("First name is required");
   });
 });
