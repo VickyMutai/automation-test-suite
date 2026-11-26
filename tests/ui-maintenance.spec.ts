@@ -18,7 +18,6 @@ test.describe("Toolshop UI Maintenance Lab", () => {
     const toolshop = new ToolshopPage(page);
     await toolshop.goto();
 
-    // ❌ BUG #5 (Race Condition): Missing `await` before check() + non-retrying count() assertion
     toolshop.hammerCheckbox.check();
 
     const cardCount = await page.locator(".card").count();
@@ -30,7 +29,6 @@ test.describe("Toolshop UI Maintenance Lab", () => {
     await page.locator('[data-test="contact-submit"]').click();
 
     const firstNameError = page.locator('[data-test="first-name-error"]');
-    // ❌ BUG #6 (Assertion Mismatch): UI displays "First name is required"
     await expect(firstNameError).toHaveText("Please enter your first name");
   });
 });

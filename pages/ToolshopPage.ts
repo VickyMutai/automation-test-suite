@@ -9,11 +9,9 @@ export class ToolshopPage {
 
   constructor(page: Page) {
     this.page = page;
-    // ❌ BUG #2 (Stale Locator): Wrong data-test attribute causes TimeoutError
     this.searchInput = page.locator('[data-test="search-bar-input"]');
     this.searchButton = page.locator('[data-test="search-submit"]');
 
-    // ❌ BUG #3 (Strict Mode Violation): Matches multiple product titles on the grid
     this.productTitles = page.locator('[data-test="product-name"]');
     this.hammerCheckbox = page.getByLabel("Hammer");
   }
@@ -36,7 +34,6 @@ export class ToolshopPage {
       .locator('[data-test="product-price"]')
       .first()
       .textContent();
-    // ❌ BUG #4 (TS Compile Error): `price` is `string | null`, cannot assign directly to `string`
     return price;
   }
 }

@@ -7,7 +7,6 @@ test.describe("Toolshop API Maintenance Lab", () => {
   test("Case 5: Fetch product catalog and validate schema", async ({
     request,
   }) => {
-    // ❌ BUG #7 (Broken Endpoint): Endpoint is `/products`, not `/api/v1/products`
     const response = await request.get(`${API_BASE}/api/v1/products`);
     expect(response.status()).toBe(200);
 
