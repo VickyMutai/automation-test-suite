@@ -5,7 +5,6 @@ export default defineConfig({
   fullyParallel: true,
   reporter: "html",
   use: {
-    // Switch to 'https://practicesoftwaretesting.com' for bonus triage practice!
     baseURL: "https://practicesoftwaretesting.com",
     trace: "on-first-retry",
     screenshot: "only-on-failure",

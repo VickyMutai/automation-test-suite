@@ -9,7 +9,7 @@ test.describe("Toolshop UI Maintenance Lab", () => {
     await toolshop.goto();
 
     await toolshop.searchProduct("Hammer");
-    await toolshop.openFirstProduct();
+    await toolshop.openProduct("Hammer");
 
     await expect(page).toHaveURL(/.*\/product\/.*/);
   });

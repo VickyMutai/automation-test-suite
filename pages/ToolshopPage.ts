@@ -9,7 +9,7 @@ export class ToolshopPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.searchInput = page.locator('[data-test="search-bar-input"]');
+    this.searchInput = page.locator('[data-test="search-query"]');
     this.searchButton = page.locator('[data-test="search-submit"]');
 
     this.productTitles = page.locator('[data-test="product-name"]');
@@ -25,10 +25,11 @@ export class ToolshopPage {
     await this.searchButton.click();
   }
 
-  async openFirstProduct(): Promise<void> {
-    await this.productTitles.click();
+  async openProduct(name: string): Promise<void> {
+    await this.productTitles
+      .and(this.page.getByText(name, { exact: true }))
+      .click();
   }
-
   async getFirstProductPrice(): Promise<string> {
     const price = await this.page
       .locator('[data-test="product-price"]')
