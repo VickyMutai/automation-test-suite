@@ -7,7 +7,7 @@ Welcome! This repository contains an existing Playwright + TypeScript test suite
 1. Clone this repository:
    ```bash
    git clone https://github.com/VickyMutai/automation-test-suite.git
-   cd automation-test-suiteee
+   cd automation-test-suite
    ```
 2. Install dependencies and browsers:
    ```bash
